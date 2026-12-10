@@ -823,17 +823,28 @@ function cleanWikiQuery(query, lang) {
   return q.trim() || query;
 }
 
+function broadenSearchQuery(query) {
+  const q = query.trim().replace(/[?!.]+$/, "")
+    .replace(/^(?:how\s+(?:do|does|did|can|could|to)\s+|how\s+|why\s+(?:(?:do|does|did|is|are|can)\s+)?|what\s+(?:is|are|should|to do)\s+|как\s+(?:сделать\s+|можно\s+)?|почему\s+|зачем\s+|что\s+делать\s+|можно\s+ли\s+|necə\s+|niyə\s+|nə\s+üçün\s+|nasıl\s+|neden\s+|niçin\s+)/i, "")
+    .replace(/^(?:i|you|we|they|he|she|it)\s+/i, "")
+    .trim();
+  return q.length >= 2 ? q : query.trim();
+}
+
 async function searchWikipedia(query, lang) {
   const q = cleanWikiQuery(query, lang);
   const url = `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=0&gsrsearch=`
     + encodeURIComponent(q) + "&gsrlimit=1&prop=extracts&exintro=1&explaintext=1&exsentences=3&redirects=1";
   const data = await fetchSearchJson(url);
   const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
-  return pages.filter(page => page.extract).map(page => ({
-    title: `Wikipedia — ${searchText(page.title, 120)}`,
-    url: `https://${lang}.wikipedia.org/?curid=${page.pageid}`,
-    excerpt: searchText(page.extract)
-  }));
+  return pages.map(page => {
+    const title = searchText(page.title, 120);
+    return {
+      title: `Wikipedia — ${title}`,
+      url: `https://${lang}.wikipedia.org/?curid=${page.pageid}`,
+      excerpt: searchText(page.extract) || title
+    };
+  }).filter(page => page.url.includes("curid=") && page.title !== "Wikipedia — ");
 }
 
 async function searchLemmy(query) {
@@ -885,7 +896,7 @@ async function searchStackExchange(query, lang) {
   }).filter(Boolean);
 }
 
-function formatSearchResults(results, lang, query) {
+function formatSearchResults(results, lang, query, maxResults = 6) {
   const seen = new Set();
   const unique = results.filter(item => {
     if (!item?.url || seen.has(item.url)) return false;
@@ -897,8 +908,8 @@ function formatSearchResults(results, lang, query) {
   const wikipedia = unique.filter(item => item.title.startsWith("Wikipedia"));
   const discussions = unique.filter(item => !item.title.startsWith("Wikipedia"));
   const ordered = isHowWhyQuestion(query) ? [...discussions, ...wikipedia] : [...wikipedia, ...discussions];
-  const selected = ordered.slice(0, 6);
-  const heading = discussions.length ? BOT[L].found : BOT[L].discussionFallback;
+  const selected = ordered.slice(0, maxResults);
+  const heading = discussions.length ? BOT[lang].found : BOT[lang].discussionFallback;
   const text = `${heading}\n\n` + selected.map((item, index) =>
     `${index + 1}. ${item.title}\n${item.excerpt}`
   ).join("\n\n");
@@ -912,16 +923,30 @@ async function searchWeb(query, lang) {
     const params = new URLSearchParams({ q: query, lang: L });
     proxy = await fetchSearchJson(`/api/search?${params.toString()}`);
   }
-  if (Array.isArray(proxy?.results)) return formatSearchResults(proxy.results, L, query);
+  if (Array.isArray(proxy?.results) && proxy.results.length) {
+    const formatted = formatSearchResults(proxy.results, L, query);
+    if (formatted) return formatted;
+  }
 
   const technical = isTechnicalQuestion(query);
   const howWhy = isHowWhyQuestion(query);
-  const jobs = [searchWikipedia(query, L), searchLemmy(query)];
-  if (technical) jobs.push(searchStackExchange(query, L));
-  if (technical || howWhy) jobs.push(searchHackerNews(query));
-  const settled = await Promise.allSettled(jobs);
-  const results = settled.flatMap(item => item.status === "fulfilled" ? item.value : []);
-  return formatSearchResults(results, L, query);
+  const searchSources = async searchQuery => {
+    const jobs = [searchWikipedia(searchQuery, L), searchLemmy(searchQuery)];
+    if (technical) jobs.push(searchStackExchange(searchQuery, L));
+    if (technical || howWhy) jobs.push(searchHackerNews(searchQuery));
+    const settled = await Promise.allSettled(jobs);
+    return settled.flatMap(item => item.status === "fulfilled" ? item.value : []);
+  };
+  let results = await searchSources(query);
+  let formatted = formatSearchResults(results, L, query);
+  if (formatted) return formatted;
+
+  const broaderQuery = broadenSearchQuery(query);
+  if (broaderQuery.toLowerCase() !== query.trim().toLowerCase()) {
+    results = await searchSources(broaderQuery);
+    formatted = formatSearchResults(results, L, query, 1);
+  }
+  return formatted;
 }
 
 const SEARCH_TIMEOUT_MS = 18000;
