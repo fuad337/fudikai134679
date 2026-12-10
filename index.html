@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>Fuad AI — Offline Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><span>Fudik <b>AI</b></span></div>
+      <button class="new-chat" id="newChat">＋ <span data-i18n="nav_newchat">Новый чат</span></button>
+      <button class="side-tab active" id="chatTab" type="button">✉ <span data-i18n="nav_chat">Чат</span></button>
+      <button class="side-tab" id="knowledgeTab" type="button">⌕ <span data-i18n="nav_knowledge">База знаний</span></button>
+      <button class="side-tab" id="codeTab" type="button">⌘ <span>Fudik AI Code</span></button>
+      <button class="side-tab" id="plansTab" type="button">✧ <span data-i18n="nav_plans">Тарифы</span></button>
+      <button class="side-tab" id="usageTab" type="button">◷ <span id="usageNavLabel">Использование</span></button>
+      <button class="side-tab" id="imageTab" type="button">▧ <span>Image Studio</span></button>
+      <div class="side-label" data-i18n="side_label">ВОЗМОЖНОСТИ</div>
+      <div class="feature"><span>✧</span><div><b data-i18n="f1_t">Умные ответы</b><small data-i18n="f1_s">Встроенная база знаний</small></div></div>
+      <div class="feature"><span>⌗</span><div><b data-i18n="f2_t">Математика</b><small data-i18n="f2_s">Простые вычисления</small></div></div>
+      <div class="feature"><span>♡</span><div><b data-i18n="f3_t">Локальная память</b><small data-i18n="f3_s">Имя и история чата</small></div></div>
+      <div class="feature"><span>⌘</span><div><b>Fudik AI Code</b><small data-i18n="f4_s">В тарифе SUPER</small></div></div>
+      <div class="sidebar-bottom">
+        <div class="offline-status"><i></i> <span data-i18n="status">Работает без API</span></div>
+        <div class="profile"><div class="profile-avatar">F</div><div><b>Fuad AI</b><small id="profilePlan">Тариф: FREE</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand">✦ Fuad <b>AI</b></div>
+        <div class="top-title" id="topTitle">Личный ИИ-помощник <span>NO API</span></div>
+        <div class="top-actions">
+          <select class="lang-select" id="langSelect" aria-label="Language" title="Language">
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+            <option value="az">Azərbaycan</option>
+            <option value="tr">Türkçe</option>
+          </select>
+          <button class="mobile-tab" id="mobileTab" type="button">⌕ База знаний</button>
+          <button class="icon-button" id="clearChat" data-i18n-title="clear_title" title="Очистить чат">⌫</button>
+        </div>
+      </header>
+
+      <section class="chat-scroll" id="chatScroll">
+        <div class="welcome" id="welcome">
+          <div class="orb"><span>✦</span></div>
+          <div class="overline" data-i18n="welcome_over">ТВОЙ ЛИЧНЫЙ ПОМОЩНИК</div>
+          <h1 data-i18n-html="welcome_h1">Привет! Я <em>Fudik AI</em></h1>
+          <p data-i18n="welcome_p">Я простой бот без API. Спроси меня о чём-нибудь или выбери пример ниже.</p>
+          <div class="quick-grid">
+            <button class="quick" data-qkey="q1_q" data-question="Привет!"><span>☀</span><b data-i18n="q1_t">Поздороваться</b><small data-i18n="q1_s">Начать разговор</small></button>
+            <button class="quick" data-qkey="q2_q" data-question="Что ты умеешь?"><span>✧</span><b data-i18n="q2_t">Твои возможности</b><small data-i18n="q2_s">Узнать обо мне</small></button>
+            <button class="quick" data-qkey="q3_q" data-question="Сколько будет 125 * 8?"><span>⌗</span><b data-i18n="q3_t">Решить пример</b><small data-i18n="q3_s">Калькулятор</small></button>
+            <button class="quick" data-qkey="q4_q" data-question="Расскажи факт о космосе"><span>☄</span><b data-i18n="q4_t">Интересный факт</b><small data-i18n="q4_s">Узнать что-то новое</small></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <section class="knowledge-page" id="knowledgePage" hidden>
+        <div class="knowledge-heading">
+          <div class="overline" data-i18n="kn_over">ВСТРОЕННЫЕ ДАННЫЕ FUDIK AI</div>
+          <h1 data-i18n-html="kn_h1">База <em>знаний</em></h1>
+          <p data-i18n-html="kn_p">Все ключи из массива <code>knowledge</code> в твоём JavaScript-файле.</p>
+        </div>
+        <div class="knowledge-tools">
+          <input id="knowledgeSearch" type="search" data-i18n-ph="kn_ph" placeholder="Найти ключ..." autocomplete="off">
+          <div class="knowledge-count" id="knowledgeCount"></div>
+        </div>
+        <div class="knowledge-list" id="knowledgeList"></div>
+        <div class="knowledge-empty" id="knowledgeEmpty" data-i18n="kn_empty" hidden>По этому запросу ничего не найдено.</div>
+      </section>
+
+      <section class="knowledge-page code-page" id="codePage" hidden>
+        <div class="knowledge-heading"><div class="overline" data-i18n="code_over">SUPER EXCLUSIVE</div><h1 data-i18n-html="code_h1">Fudik AI <em>Code</em></h1><p>Визуальное программирование: собирай программу из блоков, запускай её и смотри результат.</p></div>
+
+        <div class="code-mode-switch" role="tablist" aria-label="Тип конструктора">
+          <button type="button" class="code-mode-button active" id="gameBuilderTab" role="tab" aria-selected="true">🎮 Игровой конструктор</button>
+          <button type="button" class="code-mode-button" id="websiteBuilderTab" role="tab" aria-selected="false">🌐 Конструктор сайтов</button>
+        </div>
+        <div id="gameBuilderPanel">
+        <section class="visual-builder" aria-label="Игровой визуальный конструктор">
+          <div class="builder-topbar"><div><strong>⌘ Визуальный конструктор</strong><span>Создай свою первую программу</span></div><div class="builder-actions"><button type="button" id="builderClear" class="builder-ghost">Очистить</button><button type="button" id="builderRun" class="builder-run">▶ Запустить</button></div></div>
+          <div class="builder-layout">
+            <aside class="builder-palette"><h3>Блоки</h3><p>Нажми на блок, чтобы добавить его в программу.</p>
+              <button type="button" class="palette-block event" data-block="start"><span>⚑</span><b>При запуске</b><small>Начало программы</small></button>
+              <button type="button" class="palette-block motion" data-block="move"><span>↗</span><b>Двигаться</b><small>Переместить персонажа</small></button>
+              <button type="button" class="palette-block motion" data-block="turn"><span>↻</span><b>Повернуть</b><small>Изменить направление</small></button>
+              <button type="button" class="palette-block looks" data-block="say"><span>💬</span><b>Сказать</b><small>Показать сообщение</small></button>
+              <button type="button" class="palette-block control" data-block="repeat"><span>⟳</span><b>Повторить</b><small>Повторить движение</small></button>
+              <button type="button" class="palette-block data" data-block="score"><span>＋</span><b>Изменить счёт</b><small>Добавить очки</small></button>
+              <button type="button" class="palette-block control" data-block="wait"><span>◷</span><b>Ждать</b><small>Пауза в секундах</small></button>
+            </aside>
+            <div class="builder-workarea"><div class="builder-section-title"><h3>Моя программа</h3><span id="builderBlockCount">0 блоков</span></div>
+              <div id="builderWorkspace" class="builder-workspace"><div class="builder-empty"><span>🧩</span><b>Здесь пока пусто</b><small>Добавь блоки слева, чтобы собрать программу.</small></div></div>
+              <div class="builder-code-head"><strong>Сгенерированный код</strong><span>JavaScript</span></div><textarea id="builderCode" class="builder-code" readonly spellcheck="false" aria-label="Сгенерированный JavaScript"></textarea>
+              <div class="builder-footer"><button type="button" id="builderCopy" class="builder-ghost">Копировать код</button><button type="button" id="builderDownload" class="builder-ghost">Скачать .js</button><span id="builderStatus" role="status">Добавь блоки и нажми «Запустить».</span></div>
+            </div>
+            <aside class="builder-preview"><div class="builder-section-title"><h3>Предпросмотр</h3><span class="preview-live">● Готов</span></div><iframe id="builderPreview" title="Предпросмотр программы" sandbox="allow-scripts"></iframe><p>Программа выполняется в отдельном безопасном окне предпросмотра.</p></aside>
+          </div>
+        </section>
+        </div>
+
+        <section id="websiteBuilderPanel" class="website-builder" hidden aria-label="Конструктор сайтов">
+          <div class="website-builder-head">
+            <div><strong>🌐 Website Builder</strong><span>Создавай настоящие веб-страницы из готовых HTML-элементов</span></div>
+            <div class="website-actions"><button type="button" class="builder-ghost" id="websiteClear">Очистить</button><button type="button" class="builder-run" id="websiteRefresh">↻ Обновить сайт</button></div>
+          </div>
+          <div class="website-layout">
+            <aside class="website-palette">
+              <h3>Каталог элементов</h3><p>Нажми на элемент, чтобы добавить его на страницу.</p>
+              <button type="button" class="website-element" data-web-element="link"><b>↗ Ссылка</b><small>Переход на другую страницу</small></button>
+              <button type="button" class="website-element" data-web-element="heading"><b>H Заголовок</b><small>Заголовок раздела</small></button>
+              <button type="button" class="website-element" data-web-element="text"><b>¶ Текст</b><small>Обычный текстовый блок</small></button>
+              <button type="button" class="website-element" data-web-element="image"><b>▧ Изображение</b><small>Картинка по ссылке</small></button>
+              <button type="button" class="website-element" data-web-element="button"><b>▣ Кнопка</b><small>Интерактивная кнопка</small></button>
+              <button type="button" class="website-element" data-web-element="list"><b>☷ Список</b><small>Маркированный список</small></button>
+              <button type="button" class="website-element" data-web-element="input"><b>⌨ Поле ввода</b><small>Поле для текста</small></button>
+              <button type="button" class="website-element" data-web-element="divider"><b>― Разделитель</b><small>Линия между блоками</small></button>
+              <button type="button" class="website-element" data-web-element="container"><b>▱ Блок страницы</b><small>Контейнер для оформления</small></button>
+            </aside>
+            <div class="website-center">
+              <div class="website-section-title"><h3>Моя страница</h3><span id="websiteElementCount">0 элементов</span></div>
+              <div id="websiteWorkspace" class="website-workspace"><div class="website-empty"><span>🧱</span><b>Страница пока пустая</b><small>Добавь элементы из каталога слева.</small></div></div>
+              <div class="website-code-head"><strong>Код сайта</strong><div class="website-code-tabs"><button type="button" class="active" data-web-code="html">HTML</button><button type="button" data-web-code="css">CSS</button><button type="button" data-web-code="js">JavaScript</button></div></div>
+              <textarea id="websiteCode" class="website-code" readonly spellcheck="false" aria-label="Код сайта"></textarea>
+              <div class="website-export"><button type="button" class="builder-ghost" id="websiteCopy">Копировать код</button><button type="button" class="builder-ghost" id="websiteDownload">Скачать выбранный файл</button><span id="websiteStatus" role="status">Добавь элементы, чтобы создать сайт.</span></div>
+            </div>
+            <aside class="website-side">
+              <div class="website-section-title"><h3>Свойства элемента</h3></div>
+              <div id="websiteProperties" class="website-properties"><p>Выбери элемент на странице, чтобы изменить его свойства.</p></div>
+              <div class="website-section-title website-preview-title"><h3>Предпросмотр сайта</h3><span>LIVE</span></div>
+              <iframe id="websitePreview" title="Предпросмотр создаваемого сайта" sandbox="allow-scripts"></iframe>
+            </aside>
+          </div>
+        </section>
+
+        <div class="catalog-heading"><h2>Каталог примеров кода</h2><p>Готовые примеры HTML, CSS, JavaScript и Roblox Lua.</p></div>
+        <div class="knowledge-tools"><input id="codeSearch" type="search" data-i18n-ph="code_ph" placeholder="Например: Blox Fruits, HTML, CSS..." autocomplete="off"><div class="knowledge-count" id="codeCount"></div></div>
+        <div class="knowledge-list" id="codeList"></div>
+        <div class="knowledge-empty" id="codeEmpty" data-i18n="code_empty" hidden>Ничего не найдено.</div>
+        <p class="plan-note" data-i18n="code_note">Игровые промокоды могут устаревать. Автоматически проверить их актуальность нельзя.</p>
+      </section>
+
+      <section class="knowledge-page" id="plansPage" hidden>
+        <div class="knowledge-heading"><div class="overline" data-i18n="plans_over">ВЫБЕРИ СВОИ ВОЗМОЖНОСТИ</div><h1 data-i18n-html="plans_h1">Тарифы <em>Fudik AI</em></h1><p data-i18n="plans_p">Нажми «Выбрать», напиши мне для оплаты, переведи деньги и получи код активации.</p></div>
+        <div class="plans-grid">
+          <article class="plan-card"><div class="plan-name">FREE</div><div class="plan-price" data-i18n-html="plan_free_price">$0 <small>/ навсегда</small></div><p data-i18n="plan_free_d">Для повседневных вопросов.</p><ul><li data-i18n="free_1">Базовая база знаний</li><li data-i18n="free_2">Калькулятор</li><li data-i18n="free_3">История чатов</li></ul><button class="plan-button" data-plan="free">Выбрать FREE</button></article>
+          <article class="plan-card pro"><div class="plan-name">PRO</div><div class="plan-price" data-i18n-html="plan_pro_price">$5.99 <small>/ месяц</small></div><p data-i18n="plan_pro_d">Больше знаний и возможностей.</p><ul><li data-i18n="pro_1">Всё из FREE</li><li data-i18n="pro_2">Расширенная база знаний</li><li data-i18n="pro_3">Программирование и технологии</li><li data-i18n="pro_4">Наука, история и география</li><li data-i18n="pro_5">Подробные ответы</li></ul><button class="plan-button" data-plan="pro">Выбрать PRO</button></article>
+          <article class="plan-card super"><div class="plan-name">SUPER ✦</div><div class="plan-price" data-i18n-html="plan_super_price">$13.99 <small>/ месяц</small></div><p data-i18n="plan_super_d">Максимальные возможности.</p><ul><li data-i18n="super_1">Всё из PRO</li><li data-i18n="super_2">Fudik AI Code</li><li data-i18n="super_3">Каталог игровых промокодов</li><li data-i18n="super_4">Примеры HTML, CSS и JavaScript</li><li data-i18n="super_5">Поиск по каталогу кодов</li></ul><button class="plan-button" data-plan="super">Выбрать SUPER</button></article>
+        </div>
+        <div class="current-plan" id="currentPlan">Текущий тариф: FREE</div>
+      </section>
+
+      <section class="knowledge-page usage-page" id="usagePage" hidden>
+        <div class="knowledge-heading"><div class="overline" id="usageEyebrow">ACCOUNT</div><h1 id="usageTitle">Использование <em>Fudik AI</em></h1><p id="usageIntro">Отслеживай расход лимита в текущей сессии и за неделю.</p></div>
+        <div class="usage-grid">
+          <article class="usage-card">
+            <div class="usage-card-top"><div><span class="usage-kicker" id="sessionLabel">ТЕКУЩАЯ СЕССИЯ</span><h2 id="sessionUsage">0 / 12 000</h2></div><span class="usage-chip" id="sessionPercent">0%</span></div>
+            <div class="usage-track"><div class="usage-fill" id="sessionBar"></div></div>
+            <div class="usage-foot"><span id="sessionResetLabel">Сброс через</span><b id="sessionReset">—</b></div>
+          </article>
+          <article class="usage-card">
+            <div class="usage-card-top"><div><span class="usage-kicker" id="weeklyLabel">НЕДЕЛЬНОЕ ИСПОЛЬЗОВАНИЕ</span><h2 id="weeklyUsage">0 / 40 000</h2></div><span class="usage-chip" id="weeklyPercent">0%</span></div>
+            <div class="usage-track"><div class="usage-fill weekly" id="weeklyBar"></div></div>
+            <div class="usage-foot"><span id="weeklyResetLabel">Недельный сброс через</span><b id="weeklyReset">—</b></div>
+          </article>
+        </div>
+        <div class="usage-details"><div><span id="usagePlanLabel">Текущий тариф</span><b id="usagePlan">FREE</b></div><div><span id="usageUnitLabel">Единица учёта</span><b id="usageUnit">Оценочные токены</b></div></div>
+        <p class="usage-disclaimer" id="usageDisclaimer">Расход рассчитывается приблизительно по длине запроса и ответа. Данные хранятся только в этом браузере и не защищены от сброса или изменения пользователем.</p>
+      </section>
+
+
+      <section class="knowledge-page image-studio-page" id="imagePage" hidden>
+        <div class="knowledge-heading">
+          <div class="overline">LOCAL AI IMAGE GENERATION</div>
+          <h1>Fudik AI <em>Image Studio</em></h1>
+          <p>Создавай изображения на своём компьютере. Модель загружается один раз и затем хранится в кэше браузера.</p>
+        </div>
+
+        <div class="image-studio-grid">
+          <section class="image-panel model-panel">
+            <div class="image-panel-heading"><div><span class="image-kicker">MODEL MANAGER</span><h2>Модели</h2></div><span class="image-chip">WebGPU</span></div>
+            <div class="model-card" data-model-card="sd-turbo">
+              <div class="model-card-top"><div><strong>SD-Turbo</strong><span class="model-tag">Быстрая генерация</span></div><span class="model-state" id="sdTurboState">Не установлена</span></div>
+              <p>Компактная модель Stable Diffusion Turbo. Вывод 512 × 512. Требует совместимый WebGPU-браузер.</p>
+              <div class="model-meta"><span>Ориентир загрузки</span><b>Размер уточняется при загрузке</b></div>
+              <div class="model-progress" id="sdTurboProgressWrap" hidden><div class="model-progress-track"><div id="sdTurboProgress"></div></div><small id="sdTurboProgressText">Подготовка…</small></div>
+              <div class="model-actions"><button type="button" class="image-primary" id="installSdTurbo">Установить / загрузить</button><button type="button" class="image-secondary" id="removeSdTurbo" disabled>Удалить</button></div>
+            </div>
+            <div class="model-card model-card-muted" data-model-card="janus-pro-1b">
+              <div class="model-card-top"><div><strong>Janus-Pro-1B</strong><span class="model-tag">Альтернативная модель</span></div><span class="model-state" id="janusState">Не установлена</span></div>
+              <p>Экспериментальная браузерная модель. Требует больше ресурсов GPU; совместимость зависит от браузера и драйвера.</p>
+              <div class="model-meta"><span>Размер</span><b>Определяется загрузчиком</b></div>
+              <div class="model-progress" id="janusProgressWrap" hidden><div class="model-progress-track"><div id="janusProgress"></div></div><small id="janusProgressText">Подготовка…</small></div>
+              <div class="model-actions"><button type="button" class="image-primary" id="installJanus">Установить / загрузить</button><button type="button" class="image-secondary" id="removeJanus" disabled>Удалить</button></div>
+            </div>
+            <p class="image-footnote">Установка означает загрузку файлов модели и подготовку её в WebGPU. Удаление очищает кэш этой библиотеки. Браузер также может самостоятельно очищать кэш.</p>
+          </section>
+
+          <section class="image-panel device-panel">
+            <div class="image-panel-heading"><div><span class="image-kicker">HARDWARE MONITOR</span><h2>Ресурсы устройства</h2></div><button type="button" class="image-refresh" id="refreshDevice">↻ Проверить</button></div>
+            <div class="device-stat"><span>WebGPU</span><b id="webgpuStatus">Проверка…</b></div>
+            <div class="device-stat"><span>GPU-адаптер</span><b id="gpuAdapterName">Не определён</b></div>
+            <div class="device-stat"><span>Поддержка shader-f16</span><b id="gpuF16">Проверка…</b></div>
+            <div class="device-stat"><span>Системная память браузера</span><b id="systemMemory">Недоступно</b></div>
+            <div class="device-stat"><span>Потребление VRAM</span><b>Браузер не раскрывает точное значение</b></div>
+            <div class="device-note" id="deviceAdvice">Проверка возможностей браузера…</div>
+            <div class="device-meter"><div class="device-meter-label"><span>Состояние генератора</span><b id="runtimeStatus">Не запущен</b></div><div class="device-meter-track"><div id="runtimeMeter"></div></div></div>
+            <p class="image-footnote">Сайт не может достоверно читать загрузку GPU в процентах или точный объём занятой видеопамяти. Здесь показываются только данные, которые разрешает браузер.</p>
+          </section>
+        </div>
+
+        <section class="image-panel image-generator-panel">
+          <div class="image-panel-heading"><div><span class="image-kicker">TEXT TO IMAGE</span><h2>Создать изображение</h2></div><span class="image-chip" id="activeModelLabel">Модель не выбрана</span></div>
+          <label class="image-label" for="imagePrompt">Описание изображения</label>
+          <textarea id="imagePrompt" class="image-prompt" rows="3" placeholder="Например: красный спортивный автомобиль на ночной трассе, кинематографичный свет, фотореализм…"></textarea>
+          <div class="image-controls">
+            <label>Модель<select id="imageModelSelect"><option value="sd-turbo">SD-Turbo</option><option value="janus-pro-1b">Janus-Pro-1B</option></select></label>
+            <label>Seed<input id="imageSeed" type="number" min="0" max="4294967295" placeholder="Случайный"></label>
+          </div>
+          <div class="image-actions"><button type="button" class="image-primary image-generate" id="generateImage" disabled>✦ Сгенерировать</button><button type="button" class="image-secondary" id="unloadImageModel" disabled>Выгрузить из GPU</button><button type="button" class="image-secondary" id="cancelImageGeneration" disabled>Отменить</button></div>
+          <div class="generation-status" id="generationStatus" role="status">Сначала установи и загрузи модель.</div>
+          <div class="generated-output" id="generatedOutput" hidden><img id="generatedImage" alt="Сгенерированное изображение"><div class="generated-actions"><a id="downloadGeneratedImage" class="image-primary" download="fudik-ai-image.png">Скачать PNG</a></div></div>
+        </section>
+      </section>
+
+      <footer class="composer-area">
+        <form id="chatForm" class="composer">
+          <textarea id="messageInput" rows="1" data-i18n-ph="composer_ph" placeholder="Напиши сообщение Fuad AI..." autocomplete="off"></textarea>
+          <button class="send" type="submit" data-i18n-aria="send_label" aria-label="Отправить">➤</button>
+        </form>
+        <div class="composer-note" data-i18n="composer_note">Fudik AI работает без API-ключей и может отвечать ограниченно.</div>
+      </footer>
+    </main>
+  </div>
+  <div class="purchase-modal" id="purchaseModal" hidden>
+    <div class="purchase-backdrop" data-close-purchase></div>
+    <section class="purchase-dialog" role="dialog" aria-modal="true" aria-labelledby="purchaseTitle">
+      <div class="purchase-symbol">✦</div>
+      <h2 id="purchaseTitle" data-i18n="m_title">Подтверждение выбора</h2>
+      <p id="purchaseText">Ты действительно хочешь выбрать этот тариф?</p>
+      <a class="pay-link" id="payLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="m_pay" hidden>💬 Написать для оплаты</a>
+      <input class="code-input" id="activationCode" type="text" data-i18n-ph="m_code_ph" placeholder="Код активации" autocomplete="off" spellcheck="false" hidden>
+      <div class="code-error" id="codeError" hidden></div>
+      <div class="purchase-actions">
+        <button type="button" class="cancel-purchase" id="cancelPurchase" data-i18n="m_cancel">Отмена</button>
+        <button type="button" class="confirm-purchase" id="confirmPurchase">Подтвердить</button>
+      </div>
+      <small id="purchaseNote" data-i18n="m_note">Код активации приходит после оплаты.</small>
+    </section>
+  </div>
+  <script src="script.js"></script>
+  <script type="module" src="image-studio.js"></script>
+</body>
+</html>
