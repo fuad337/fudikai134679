@@ -1,6 +1,9 @@
 "use strict";
 
 const { onRequest } = require("firebase-functions/v2/https");
+const { GoogleAuth } = require("google-auth-library");
+
+const googleAuth = new GoogleAuth({ scopes: ["https://www.googleapis.com/auth/cloud-platform"] });
 
 const LANGS = new Set(["ru", "en", "az", "tr"]);
 const CUT = {
@@ -36,12 +39,73 @@ function isHowWhyQuestion(query) {
 
 async function fetchJson(url) {
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(6500), headers: { Accept: "application/json" } });
+    const response = await fetch(url, { signal: AbortSignal.timeout(4500), headers: { Accept: "application/json" } });
     if (!response.ok) return null;
     return await response.json();
   } catch {
     return null;
   }
+}
+
+async function translateTexts(texts, target, source) {
+  if (!texts.length) return [];
+  const authClient = await googleAuth.getClient();
+  const body = { q: texts, target, format: "text" };
+  if (source) body.source = source;
+  const response = await authClient.request({
+    url: "https://translation.googleapis.com/language/translate/v2",
+    method: "POST",
+    data: body,
+    timeout: 6000
+  });
+  const translations = response.data?.data?.translations;
+  if (!Array.isArray(translations) || translations.length !== texts.length) {
+    throw new Error("translation_response_invalid");
+  }
+  return translations;
+}
+
+async function translateSearchResponse(sourceLang, rawResults, usedBroaderQuery, howWhy) {
+  const results = rawResults;
+  const seen = new Set();
+  const unique = results.filter(item => {
+    if (!item?.url || seen.has(item.url)) return false;
+    seen.add(item.url);
+    return true;
+  });
+  const wikipedia = unique.filter(item => item.title.startsWith("Wikipedia"));
+  const discussions = unique.filter(item => !item.title.startsWith("Wikipedia"));
+  const ordered = howWhy ? [...discussions, ...wikipedia] : [...wikipedia, ...discussions];
+  const selected = ordered.slice(0, usedBroaderQuery ? 1 : 6);
+
+  const sourceHeading = discussions.length
+    ? "I found these pages and discussions:"
+    : "I found this page, but no discussion result was available:";
+  const englishTexts = selected.length
+    ? [sourceHeading, ...selected.flatMap(item => [item.title, item.excerpt])]
+    : ["I couldn't find a suitable result in the connected sources."];
+  const translatedTexts = sourceLang.toLowerCase().split("-")[0] === "en"
+    ? englishTexts
+    : (await translateTexts(englishTexts, sourceLang, "en")).map(item => cleanText(item.translatedText));
+
+  const heading = translatedTexts[0];
+  const translatedResults = selected.map((item, index) => ({
+    title: sourceLang.toLowerCase().split("-")[0] === "en" ? item.title : translatedTexts[1 + index * 2],
+    excerpt: sourceLang.toLowerCase().split("-")[0] === "en" ? item.excerpt : translatedTexts[2 + index * 2],
+    url: item.url
+  }));
+  const text = selected.length
+    ? `${heading}\n\n` + translatedResults.map((item, index) =>
+      `${index + 1}. ${item.title}\n${item.excerpt}`
+    ).join("\n\n")
+    : heading;
+
+  return {
+    translationReady: true,
+    language: sourceLang,
+    text,
+    sources: translatedResults.map(({ title, url }) => ({ title, url }))
+  };
 }
 
 function cleanWikiQuery(query, lang) {
@@ -147,7 +211,7 @@ async function searchSources(query, lang, technical, howWhy) {
 
 exports.search = onRequest({
   region: "europe-west1",
-  timeoutSeconds: 20,
+  timeoutSeconds: 25,
   maxInstances: 3
 }, async (req, res) => {
   if (req.method !== "GET") {
@@ -156,34 +220,37 @@ exports.search = onRequest({
   }
 
   const query = typeof req.query.q === "string" ? req.query.q.trim() : "";
-  const lang = LANGS.has(req.query.lang) ? req.query.lang : "en";
+  const uiLang = LANGS.has(req.query.lang) ? req.query.lang : "en";
   if (query.length < 2 || query.length > 300) {
     res.status(400).json({ error: "query_length_invalid" });
     return;
   }
 
-  const howWhy = isHowWhyQuestion(query);
-  const technical = isTechnicalQuestion(query);
-  let results = await searchSources(query, lang, technical, howWhy);
-  let usedBroaderQuery = false;
-  if (!results.length) {
-    const broaderQuery = broadenSearchQuery(query);
-    if (broaderQuery.toLowerCase() !== query.toLowerCase()) {
-      results = await searchSources(broaderQuery, lang, technical, howWhy);
-      usedBroaderQuery = results.length > 0;
+  try {
+    const queryTranslation = (await translateTexts([query], "en"))[0];
+    const detectedLangValue = String(queryTranslation.detectedSourceLanguage || uiLang);
+    const detectedLang = detectedLangValue === "und" ? uiLang : detectedLangValue;
+    const sourceLang = detectedLang.toLowerCase().split("-")[0] === "en" ? "en" : detectedLang;
+    const englishQuery = sourceLang === "en" ? query : cleanText(queryTranslation.translatedText, 300);
+    if (!englishQuery) throw new Error("query_translation_empty");
+    const technical = isTechnicalQuestion(query) || isTechnicalQuestion(englishQuery);
+    const howWhy = isHowWhyQuestion(query) || isHowWhyQuestion(englishQuery);
+    let results = await searchSources(englishQuery, "en", technical, howWhy);
+    let usedBroaderQuery = false;
+    if (!results.length) {
+      const broaderQuery = broadenSearchQuery(englishQuery);
+      if (broaderQuery.toLowerCase() !== englishQuery.toLowerCase()) {
+        results = await searchSources(broaderQuery, "en", technical, howWhy);
+        usedBroaderQuery = results.length > 0;
+      }
     }
-  }
-  const seen = new Set();
-  const unique = results.filter(item => {
-    if (!item?.url || seen.has(item.url)) return false;
-    seen.add(item.url);
-    return true;
-  });
-  const wikipedia = unique.filter(item => item.title.startsWith("Wikipedia"));
-  const discussions = unique.filter(item => !item.title.startsWith("Wikipedia"));
-  const ordered = howWhy ? [...discussions, ...wikipedia] : [...wikipedia, ...discussions];
 
-  res.set("Cache-Control", "public, max-age=30, s-maxage=60");
-  res.status(200).json({ results: ordered.slice(0, usedBroaderQuery ? 1 : 6) });
+    const response = await translateSearchResponse(sourceLang, results, usedBroaderQuery, howWhy);
+    res.set("Cache-Control", "no-store");
+    res.status(200).json(response);
+  } catch {
+    res.set("Cache-Control", "no-store");
+    res.status(503).json({ error: "translation_unavailable" });
+  }
 });
 

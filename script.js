@@ -258,7 +258,7 @@ const BOT = {
     ],
     googleLead: "Но ты можешь поискать ответ в Google:",
     searching: "🔎 Ищу ответ в интернете…",
-    src: "📖 Источник: ", found: "Нашёл страницы и обсуждения:", discussionFallback: "Статью нашёл, но автоматический поиск обсуждений ничего не вернул. Ниже — прямые ссылки для поиска.", noResults: "В подключённых источниках подходящего ответа не нашёл.", searchFailed: "Поиск не ответил вовремя или завершился с ошибкой. Попробуй ещё раз; ссылки для поиска ниже.", fileSearchNotice: "Страница открыта как локальный файл. Поиск через Firebase заработает после запуска сайта через HTTP/HTTPS.", lemmySearch: "🔎 Искать обсуждения в Lemmy", hnSearch: "🔎 Искать обсуждения в Hacker News", stackSearch: "🔎 Искать ответы в Stack Exchange", ggl: "🔍 Найти в Google: «", gglEnd: "»",
+    src: "📖 Источник: ", found: "Нашёл страницы и обсуждения:", discussionFallback: "Статью нашёл, но автоматический поиск обсуждений ничего не вернул. Ниже — прямые ссылки для поиска.", noResults: "В подключённых источниках подходящего ответа не нашёл.", searchFailed: "Перевод или поиск не ответил вовремя. Попробуй ещё раз позже.", fileSearchNotice: "Страница открыта как локальный файл. Поиск через Firebase заработает после запуска сайта через HTTP/HTTPS.", translationNeedsHosting: "Для автоматического перевода открой сайт через Firebase Hosting. При открытии index.html как локального файла серверный перевод недоступен.", translationUnavailable: "Не удалось запустить перевод. Проверь Cloud Translation API и развертывание Firebase-функции.", lemmySearch: "🔎 Искать обсуждения в Lemmy", hnSearch: "🔎 Искать обсуждения в Hacker News", stackSearch: "🔎 Искать ответы в Stack Exchange", ggl: "🔍 Найти в Google: «", gglEnd: "»",
     proOnly: "Каталог Fudik AI Code доступен в тарифе SUPER за $13.99. Открой раздел «Тарифы», чтобы узнать больше.",
     proNew: "В PRO доступны расширенная база знаний по программированию, технологиям, науке, истории и географии, а также более подробные встроенные ответы."
   },
@@ -282,7 +282,7 @@ const BOT = {
     ],
     googleLead: "But you can search for the answer on Google:",
     searching: "🔎 Searching the internet…",
-    src: "📖 Source: ", found: "I found these pages and discussions:", discussionFallback: "I found an article, but the automatic discussion search returned nothing. Use the direct search links below.", noResults: "I couldn't find a suitable result in the connected sources.", searchFailed: "Search timed out or failed. Try again; direct search links are below.", fileSearchNotice: "This page is opened as a local file. Firebase search works after serving the site over HTTP/HTTPS.", lemmySearch: "🔎 Search Lemmy discussions", hnSearch: "🔎 Search Hacker News discussions", stackSearch: "🔎 Search Stack Exchange", ggl: "🔍 Search on Google: “", gglEnd: "”",
+    src: "📖 Source: ", found: "I found these pages and discussions:", discussionFallback: "I found an article, but the automatic discussion search returned nothing. Use the direct search links below.", noResults: "I couldn't find a suitable result in the connected sources.", searchFailed: "Translation or search timed out. Try again later.", fileSearchNotice: "This page is opened as a local file. Firebase search works after serving the site over HTTP/HTTPS.", translationNeedsHosting: "Open the site through Firebase Hosting to use automatic translation. Server translation is unavailable when index.html is opened as a local file.", translationUnavailable: "Translation could not start. Check the Cloud Translation API and Firebase function deployment.", lemmySearch: "🔎 Search Lemmy discussions", hnSearch: "🔎 Search Hacker News discussions", stackSearch: "🔎 Search Stack Exchange", ggl: "🔍 Search on Google: “", gglEnd: "”",
     proOnly: "The Fudik AI Code catalog is available in the SUPER plan for $13.99. Open the “Plans” section to learn more.",
     proNew: "PRO includes an extended knowledge base on programming, technology, science, history and geography, plus more detailed built-in answers."
   },
@@ -306,7 +306,7 @@ const BOT = {
     ],
     googleLead: "Amma cavabı Google-da axtara bilərsən:",
     searching: "🔎 İnternetdə cavab axtarıram…",
-    src: "📖 Mənbə: ", found: "Bu səhifə və müzakirələri tapdım:", discussionFallback: "Məqalə tapdım, amma müzakirələrin avtomatik axtarışı nəticə vermədi. Aşağıda birbaşa axtarış keçidləri var.", noResults: "Qoşulmuş mənbələrdə uyğun cavab tapa bilmədim.", searchFailed: "Axtarış vaxtında cavab vermədi və ya xəta baş verdi. Yenidən cəhd et; aşağıda birbaşa keçidlər var.", fileSearchNotice: "Səhifə lokal fayl kimi açılıb. Firebase axtarışı üçün saytı HTTP/HTTPS ilə açmaq lazımdır.", lemmySearch: "🔎 Lemmy-də müzakirə axtar", hnSearch: "🔎 Hacker News-də müzakirə axtar", stackSearch: "🔎 Stack Exchange-də cavab axtar", ggl: "🔍 Google-da axtar: «", gglEnd: "»",
+    src: "📖 Mənbə: ", found: "Bu səhifə və müzakirələri tapdım:", discussionFallback: "Məqalə tapdım, amma müzakirələrin avtomatik axtarışı nəticə vermədi. Aşağıda birbaşa axtarış keçidləri var.", noResults: "Qoşulmuş mənbələrdə uyğun cavab tapa bilmədim.", searchFailed: "Tərcümə və ya axtarış vaxtında cavab vermədi. Sonra yenidən cəhd et.", fileSearchNotice: "Səhifə lokal fayl kimi açılıb. Firebase axtarışı üçün saytı HTTP/HTTPS ilə açmaq lazımdır.", translationNeedsHosting: "Avtomatik tərcümə üçün saytı Firebase Hosting üzərindən aç. index.html lokal fayl kimi açılanda server tərcüməsi işləmir.", translationUnavailable: "Tərcümə başlatmaq mümkün olmadı. Cloud Translation API-ni və Firebase funksiyasının yerləşdirilməsini yoxla.", lemmySearch: "🔎 Lemmy-də müzakirə axtar", hnSearch: "🔎 Hacker News-də müzakirə axtar", stackSearch: "🔎 Stack Exchange-də cavab axtar", ggl: "🔍 Google-da axtar: «", gglEnd: "»",
     proOnly: "Fudik AI Code kataloqu $13.99 dəyərində SUPER tarifində mövcuddur. Ətraflı öyrənmək üçün «Tariflər» bölməsini aç.",
     proNew: "PRO-da proqramlaşdırma, texnologiya, elm, tarix və coğrafiya üzrə genişləndirilmiş bilik bazası və daha ətraflı daxili cavablar var."
   },
@@ -330,7 +330,7 @@ const BOT = {
     ],
     googleLead: "Ama cevabı Google'da arayabilirsin:",
     searching: "🔎 İnternette cevap arıyorum…",
-    src: "📖 Kaynak: ", found: "Bu sayfaları ve tartışmaları buldum:", discussionFallback: "Bir makale buldum, ancak otomatik tartışma araması sonuç vermedi. Aşağıda doğrudan arama bağlantıları var.", noResults: "Bağlı kaynaklarda uygun bir sonuç bulamadım.", searchFailed: "Arama zamanında yanıt vermedi veya hata oluştu. Tekrar dene; aşağıda doğrudan bağlantılar var.", fileSearchNotice: "Sayfa yerel dosya olarak açılmış. Firebase araması için siteyi HTTP/HTTPS üzerinden açmalısın.", lemmySearch: "🔎 Lemmy tartışmalarında ara", hnSearch: "🔎 Hacker News tartışmalarında ara", stackSearch: "🔎 Stack Exchange'de yanıt ara", ggl: "🔍 Google'da ara: «", gglEnd: "»",
+    src: "📖 Kaynak: ", found: "Bu sayfaları ve tartışmaları buldum:", discussionFallback: "Bir makale buldum, ancak otomatik tartışma araması sonuç vermedi. Aşağıda doğrudan arama bağlantıları var.", noResults: "Bağlı kaynaklarda uygun bir sonuç bulamadım.", searchFailed: "Çeviri veya arama zamanında yanıt vermedi. Daha sonra tekrar dene.", fileSearchNotice: "Sayfa yerel dosya olarak açılmış. Firebase araması için siteyi HTTP/HTTPS üzerinden açmalısın.", translationNeedsHosting: "Otomatik çeviri için siteyi Firebase Hosting üzerinden aç. index.html yerel dosya olarak açıldığında sunucu çevirisi çalışmaz.", translationUnavailable: "Çeviri başlatılamadı. Cloud Translation API'yi ve Firebase işlevinin dağıtımını kontrol et.", lemmySearch: "🔎 Lemmy tartışmalarında ara", hnSearch: "🔎 Hacker News tartışmalarında ara", stackSearch: "🔎 Stack Exchange'de yanıt ara", ggl: "🔍 Google'da ara: «", gglEnd: "»",
     proOnly: "Fudik AI Code kataloğu $13.99 olan SUPER paketinde var. Daha fazla bilgi için «Paketler» bölümünü aç.",
     proNew: "PRO'da programlama, teknoloji, bilim, tarih ve coğrafya konusunda genişletilmiş bilgi tabanı ve daha ayrıntılı yerleşik cevaplar var."
   }
@@ -785,7 +785,7 @@ const CUT = {
 
 async function fetchSearchJson(url) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
+  const timer = setTimeout(() => controller.abort(), 26000);
   try {
     const res = await fetch(url, { signal: controller.signal, headers: { Accept: "application/json" } });
     if (!res.ok) return null;
@@ -795,12 +795,6 @@ async function fetchSearchJson(url) {
   } finally {
     clearTimeout(timer);
   }
-}
-
-function searchText(value, maxLength = 260) {
-  const decoder = document.createElement("textarea");
-  decoder.innerHTML = String(value || "").replace(/<[^>]*>/g, " ");
-  return decoder.value.replace(/\s+/g, " ").trim().slice(0, maxLength);
 }
 
 function isTechnicalQuestion(query) {
@@ -815,141 +809,24 @@ function isHowWhyQuestion(query) {
     || /^(как|почему|зачем|что делать|как сделать|как можно|можно ли|necə|niyə|nə üçün|nə etməli|nasıl|neden|niçin|ne yapmalı)(?=\s|$|[,:?!])/i.test(q);
 }
 
-function cleanWikiQuery(query, lang) {
-  let q = query.replace(/[?!.]+$/, "").trim();
-  const cut = CUT[lang];
-  if (cut?.pre) q = q.replace(cut.pre, "");
-  if (cut?.suf) q = q.replace(cut.suf, "");
-  return q.trim() || query;
-}
-
-function broadenSearchQuery(query) {
-  const q = query.trim().replace(/[?!.]+$/, "")
-    .replace(/^(?:how\s+(?:do|does|did|can|could|to)\s+|how\s+|why\s+(?:(?:do|does|did|is|are|can)\s+)?|what\s+(?:is|are|should|to do)\s+|как\s+(?:сделать\s+|можно\s+)?|почему\s+|зачем\s+|что\s+делать\s+|можно\s+ли\s+|necə\s+|niyə\s+|nə\s+üçün\s+|nasıl\s+|neden\s+|niçin\s+)/i, "")
-    .replace(/^(?:i|you|we|they|he|she|it)\s+/i, "")
-    .trim();
-  return q.length >= 2 ? q : query.trim();
-}
-
-async function searchWikipedia(query, lang) {
-  const q = cleanWikiQuery(query, lang);
-  const url = `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=0&gsrsearch=`
-    + encodeURIComponent(q) + "&gsrlimit=1&prop=extracts&exintro=1&explaintext=1&exsentences=3&redirects=1";
-  const data = await fetchSearchJson(url);
-  const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
-  return pages.map(page => {
-    const title = searchText(page.title, 120);
-    return {
-      title: `Wikipedia — ${title}`,
-      url: `https://${lang}.wikipedia.org/?curid=${page.pageid}`,
-      excerpt: searchText(page.extract) || title
-    };
-  }).filter(page => page.url.includes("curid=") && page.title !== "Wikipedia — ");
-}
-
-async function searchLemmy(query) {
-  const url = "https://lemmy.world/api/v4/search?search_term=" + encodeURIComponent(query)
-    + "&type_=posts&listing_type=all&limit=3";
-  const data = await fetchSearchJson(url);
-  return (data?.posts || []).slice(0, 3).map(item => {
-    const post = item.post || item;
-    if (!post.name || !post.id) return null;
-    const community = item.community?.name ? ` · c/${item.community.name}` : "";
-    const scoreValue = item.counts?.score ?? post.score;
-    const score = Number.isFinite(scoreValue) && scoreValue ? ` · ${scoreValue} votes` : "";
-    return {
-      title: `Lemmy${community} — ${searchText(post.name, 120)}${score}`,
-      url: `https://lemmy.world/post/${post.id}`,
-      excerpt: searchText(post.body || post.name)
-    };
-  }).filter(Boolean);
-}
-
-async function searchHackerNews(query) {
-  const url = "https://hn.algolia.com/api/v1/search?tags=comment&hitsPerPage=3&query=" + encodeURIComponent(query);
-  const data = await fetchSearchJson(url);
-  return (data?.hits || []).slice(0, 3).map(hit => {
-    const title = hit.story_title || hit.title;
-    const id = hit.story_id || hit.objectID;
-    if (!title || !id) return null;
-    return {
-      title: `Hacker News — ${searchText(title, 120)}`,
-      url: `https://news.ycombinator.com/item?id=${encodeURIComponent(id)}`,
-      excerpt: searchText(hit.comment_text || hit.story_text || title)
-    };
-  }).filter(Boolean);
-}
-
-async function searchStackExchange(query, lang) {
-  const site = lang === "ru" ? "ru.stackoverflow" : "stackoverflow";
-  const url = "https://api.stackexchange.com/2.3/search/excerpts?order=desc&sort=relevance&pagesize=3&site="
-    + encodeURIComponent(site) + "&q=" + encodeURIComponent(query);
-  const data = await fetchSearchJson(url);
-  return (data?.items || []).slice(0, 3).map(item => {
-    if (!item.link || !item.title) return null;
-    const score = Number.isFinite(item.score) ? ` · ${item.score} votes` : "";
-    return {
-      title: `Stack Exchange — ${searchText(item.title, 120)}${score}`,
-      url: item.link,
-      excerpt: searchText(item.excerpt || item.title)
-    };
-  }).filter(Boolean);
-}
-
-function formatSearchResults(results, lang, query, maxResults = 6) {
-  const seen = new Set();
-  const unique = results.filter(item => {
-    if (!item?.url || seen.has(item.url)) return false;
-    seen.add(item.url);
-    return true;
-  });
-  if (!unique.length) return null;
-
-  const wikipedia = unique.filter(item => item.title.startsWith("Wikipedia"));
-  const discussions = unique.filter(item => !item.title.startsWith("Wikipedia"));
-  const ordered = isHowWhyQuestion(query) ? [...discussions, ...wikipedia] : [...wikipedia, ...discussions];
-  const selected = ordered.slice(0, maxResults);
-  const heading = discussions.length ? BOT[lang].found : BOT[lang].discussionFallback;
-  const text = `${heading}\n\n` + selected.map((item, index) =>
-    `${index + 1}. ${item.title}\n${item.excerpt}`
-  ).join("\n\n");
-  return { text, sources: selected.map(({ title, url }) => ({ title, url })) };
-}
-
 async function searchWeb(query, lang) {
   const L = LANGS.includes(lang) ? lang : uiLang;
-  let proxy = null;
-  if (location.protocol === "http:" || location.protocol === "https:") {
-    const params = new URLSearchParams({ q: query, lang: L });
-    proxy = await fetchSearchJson(`/api/search?${params.toString()}`);
-  }
-  if (Array.isArray(proxy?.results) && proxy.results.length) {
-    const formatted = formatSearchResults(proxy.results, L, query);
-    if (formatted) return formatted;
+  if (location.protocol !== "http:" && location.protocol !== "https:") {
+    return { text: BOT[L].translationNeedsHosting, sources: [] };
   }
 
-  const technical = isTechnicalQuestion(query);
-  const howWhy = isHowWhyQuestion(query);
-  const searchSources = async searchQuery => {
-    const jobs = [searchWikipedia(searchQuery, L), searchLemmy(searchQuery)];
-    if (technical) jobs.push(searchStackExchange(searchQuery, L));
-    if (technical || howWhy) jobs.push(searchHackerNews(searchQuery));
-    const settled = await Promise.allSettled(jobs);
-    return settled.flatMap(item => item.status === "fulfilled" ? item.value : []);
-  };
-  let results = await searchSources(query);
-  let formatted = formatSearchResults(results, L, query);
-  if (formatted) return formatted;
-
-  const broaderQuery = broadenSearchQuery(query);
-  if (broaderQuery.toLowerCase() !== query.trim().toLowerCase()) {
-    results = await searchSources(broaderQuery);
-    formatted = formatSearchResults(results, L, query, 1);
+  const params = new URLSearchParams({ q: query, lang: L });
+  const proxy = await fetchSearchJson(`/api/search?${params.toString()}`);
+  if (proxy?.translationReady && typeof proxy.text === "string") {
+    return { text: proxy.text, sources: Array.isArray(proxy.sources) ? proxy.sources : [] };
   }
-  return formatted;
+  if (!proxy || proxy?.error === "translation_unavailable") {
+    return { text: BOT[L].translationUnavailable, sources: [] };
+  }
+  return { text: BOT[L].searchFailed, sources: [] };
 }
 
-const SEARCH_TIMEOUT_MS = 18000;
+const SEARCH_TIMEOUT_MS = 28000;
 async function searchWebWithTimeout(query, lang) {
   let timer;
   let timedOut = false;
